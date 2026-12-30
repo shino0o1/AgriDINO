@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1740" viewBox="0 0 1500 1740" role="img" aria-labelledby="title desc">
+  <title id="title">Caption Generation and Quality Control Pipeline</title>
+  <desc id="desc">AgriCap caption generation using Gemini 2.5 Pro and automated review using GPT-4 Turbo, followed by manual correction and stratified expert verification. The audited subset is merged with the remaining captions.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#637587"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #203145; }
+      .title { font-size: 44px; font-weight: 700; letter-spacing: -0.7px; }
+      .subtitle { font-size: 25px; fill: #637587; }
+      .label { font-size: 28px; font-weight: 700; }
+      .body { font-size: 25px; fill: #45596B; }
+      .small { font-size: 22px; fill: #637587; }
+      .stage-title { font-size: 34px; font-weight: 700; }
+      .edge { fill: none; stroke: #637587; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow { marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <!-- Canvas and heading -->
+  <rect width="1500" height="1740" fill="#FFFFFF"/>
+  <rect width="1500" height="10" fill="#183B52"/>
+  <text x="70" y="76" class="title">Caption Generation and Quality Control Pipeline</text>
+  <text x="72" y="121" class="subtitle">AgriCap image-specific symptom descriptions</text>
+
+  <!-- Connectors are drawn before their nodes. -->
+  <g class="edge">
+    <!-- Three inputs merge into the multimodal generation prompt. -->
+    <path d="M290 266 V306 H750"/>
+    <path d="M750 266 V306"/>
+    <path d="M1210 266 V306 H750"/>
+    <path d="M750 306 V342" class="arrow"/>
+    <path d="M750 454 V492" class="arrow"/>
+
+    <!-- Automated review has accepted and flagged outcomes. -->
+    <path d="M750 604 V639 H440 V674" class="arrow"/>
+    <path d="M750 639 H1060 V674" class="arrow"/>
+
+    <!-- Both automated-review outcomes enter the caption pool. -->
+    <path d="M440 786 V824 H750"/>
+    <path d="M1060 786 V824 H750"/>
+    <path d="M750 824 V858" class="arrow"/>
+
+    <!-- Stratified sampling and the rest of the caption pool. -->
+    <path d="M750 948 V985 H490 V1020" class="arrow"/>
+    <path d="M750 985 H1160 V1020" class="arrow"/>
+
+    <!-- Expert verification and correction. -->
+    <path d="M490 1146 V1184" class="arrow"/>
+    <path d="M490 1352 V1390" class="arrow"/>
+
+    <!-- Merge verified sample and remaining captions into the final data. -->
+    <path d="M490 1494 V1532 H750"/>
+    <path d="M1160 1146 V1532 H750"/>
+    <path d="M750 1532 V1570" class="arrow"/>
+  </g>
+  <g fill="#637587">
+    <circle cx="750" cy="306" r="5"/>
+    <circle cx="750" cy="639" r="5"/>
+    <circle cx="750" cy="824" r="5"/>
+    <circle cx="750" cy="985" r="5"/>
+    <circle cx="750" cy="1532" r="5"/>
+  </g>
+
+  <!-- Input cards -->
+  <g>
+    <rect x="90" y="166" width="400" height="100" rx="16" fill="#F1F5F8" stroke="#D4E0E7" stroke-width="2"/>
+    <rect x="550" y="166" width="400" height="100" rx="16" fill="#F1F5F8" stroke="#D4E0E7" stroke-width="2"/>
+    <rect x="1010" y="166" width="400" height="100" rx="16" fill="#F1F5F8" stroke="#D4E0E7" stroke-width="2"/>
+    <!-- Image symbol -->
+    <g transform="translate(117 184)" fill="none" stroke="#48677D" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="62" height="62" rx="11" fill="#FFFFFF"/>
+      <rect x="12" y="12" width="38" height="38" rx="4"/>
+      <circle cx="38" cy="23" r="4"/>
+      <path d="M13 45 L25 31 L33 39 L40 33 L48 43"/>
+    </g>
+    <text x="209" y="225" class="label">Crop image</text>
+
+    <!-- Plant symbol -->
+    <g transform="translate(577 184)" fill="none" stroke="#48677D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="62" height="62" rx="11" fill="#FFFFFF"/>
+      <path d="M31 48 V31 M31 32 C17 32 10 25 10 15 C22 14 31 21 31 32 M31 29 C32 16 42 11 53 13 C52 25 43 31 31 31 M19 49 H43"/>
+    </g>
+    <text x="669" y="225" class="label">Crop name</text>
+
+    <!-- Label symbol -->
+    <g transform="translate(1037 184)" fill="none" stroke="#48677D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="62" height="62" rx="11" fill="#FFFFFF"/>
+      <path d="M14 18 H32 L50 36 L36 50 L18 32 Z"/>
+      <circle cx="24" cy="26" r="3"/>
+    </g>
+    <text x="1129" y="209" class="label">Pest / disease</text>
+    <text x="1129" y="241" class="body">label</text>
+  </g>
+
+  <!-- Model stages -->
+  <g>
+    <rect x="320" y="342" width="860" height="112" rx="18" fill="#EAF2FB" stroke="#9EB9D2" stroke-width="2.3"/>
+    <text x="750" y="388" text-anchor="middle" class="stage-title" fill="#183B52">Gemini 2.5 Pro</text>
+    <text x="750" y="425" text-anchor="middle" class="body">Image-specific symptom description generation</text>
+
+    <rect x="320" y="492" width="860" height="112" rx="18" fill="#EAF2FB" stroke="#9EB9D2" stroke-width="2.3"/>
+    <text x="750" y="538" text-anchor="middle" class="stage-title" fill="#183B52">GPT-4 Turbo</text>
+    <text x="750" y="575" text-anchor="middle" class="body">Automated review of all captions</text>
+  </g>
+
+  <!-- Automated review outcomes -->
+  <g>
+    <rect x="180" y="674" width="520" height="112" rx="16" fill="#E6F3EC" stroke="#A9CABA" stroke-width="2.3"/>
+    <text x="440" y="719" text-anchor="middle" class="label" style="fill:#226A53">Passed automated review</text>
+    <text x="440" y="754" text-anchor="middle" class="body">Not flagged by GPT-4 Turbo</text>
+
+    <rect x="800" y="674" width="520" height="112" rx="16" fill="#FFF4DA" stroke="#E3CF9D" stroke-width="2.3"/>
+    <text x="1060" y="719" text-anchor="middle" class="label" style="fill:#8A5B14">Flagged by GPT-4 Turbo</text>
+    <text x="1060" y="754" text-anchor="middle" class="body">Manual correction</text>
+  </g>
+
+  <!-- Caption pool -->
+  <g>
+    <rect x="320" y="858" width="860" height="90" rx="16" fill="#F1F5F8" stroke="#D4E0E7" stroke-width="2.3"/>
+    <text x="750" y="895" text-anchor="middle" class="label">Automatically reviewed caption pool</text>
+    <text x="750" y="929" text-anchor="middle" class="small">After automated review and manual correction</text>
+  </g>
+
+  <!-- Partition for expert verification -->
+  <g>
+    <rect x="120" y="1020" width="740" height="126" rx="16" fill="#FFF4DA" stroke="#D9C494" stroke-width="2.3"/>
+    <text x="490" y="1061" text-anchor="middle" class="label" style="fill:#8A5B14">20% stratified random sampling</text>
+    <text x="490" y="1096" text-anchor="middle" class="body">48,016 captions</text>
+    <text x="490" y="1126" text-anchor="middle" class="small">Across pest and disease categories</text>
+
+    <rect x="960" y="1020" width="400" height="126" rx="16" fill="#F1F5F8" stroke="#D4E0E7" stroke-width="2.3"/>
+    <text x="1160" y="1061" text-anchor="middle" class="label">Remaining 80%</text>
+    <text x="1160" y="1096" text-anchor="middle" class="body">192,061 captions</text>
+    <text x="1160" y="1126" text-anchor="middle" class="small">Retained after automated review</text>
+  </g>
+
+  <!-- Expert verification -->
+  <g>
+    <rect x="120" y="1184" width="740" height="168" rx="18" fill="#E6F3EC" stroke="#A9CABA" stroke-width="2.3"/>
+    <!-- Four reviewers -->
+    <g transform="translate(384 1207)" stroke="#226A53" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <g transform="translate(0 0)"><circle cx="16" cy="10" r="7"/><path d="M3 31 C3 18 29 18 29 31 V34 H3 Z"/></g>
+      <g transform="translate(60 0)"><circle cx="16" cy="10" r="7"/><path d="M3 31 C3 18 29 18 29 31 V34 H3 Z"/></g>
+      <g transform="translate(120 0)"><circle cx="16" cy="10" r="7"/><path d="M3 31 C3 18 29 18 29 31 V34 H3 Z"/></g>
+      <g transform="translate(180 0)"><circle cx="16" cy="10" r="7"/><path d="M3 31 C3 18 29 18 29 31 V34 H3 Z"/></g>
+    </g>
+    <text x="490" y="1270" text-anchor="middle" class="label" style="fill:#226A53">Four agricultural experts</text>
+    <text x="490" y="1303" text-anchor="middle" class="body">Symptom accuracy · Image–text consistency</text>
+    <text x="490" y="1332" text-anchor="middle" class="small">Identified inaccuracies manually corrected</text>
+
+    <rect x="120" y="1390" width="740" height="104" rx="16" fill="#E6F3EC" stroke="#A9CABA" stroke-width="2.3"/>
+    <text x="490" y="1432" text-anchor="middle" class="label" style="fill:#226A53">Expert-reviewed subset</text>
+    <text x="490" y="1466" text-anchor="middle" class="body">48,016 reviewed captions</text>
+  </g>
+
+  <!-- Final dataset -->
+  <g>
+    <rect x="320" y="1570" width="860" height="110" rx="20" fill="#183B52"/>
+    <!-- Database symbol -->
+    <g transform="translate(362 1598)" stroke="#FFFFFF" stroke-width="2.8" fill="none" stroke-linejoin="round">
+      <ellipse cx="27" cy="9" rx="27" ry="9"/>
+      <path d="M0 9 V45 C0 57 54 57 54 45 V9 M0 27 C0 39 54 39 54 27"/>
+    </g>
+    <text x="775" y="1617" text-anchor="middle" class="stage-title" style="fill:#FFFFFF">Final AgriCap dataset</text>
+    <text x="775" y="1652" text-anchor="middle" class="body" style="fill:#E7EFF4">240,077 image–text pairs</text>
+  </g>
+</svg>
